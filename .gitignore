@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtualenv
+venv/
+.env
+*.env
+
+# Django
+*.log
+staticfiles/
+media/
+db.sqlite3
+
+# IDE/OS
+.vscode/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}لیست فایل‌ها{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">لیست فایل‌ها</h1>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3 bg-white p-4 rounded-xl shadow-sm">
+  <div class="flex-1 min-w-[200px]">
+    <label class="block text-sm mb-1">{{ search_form.q.label }}</label>
+    <input
+      type="text"
+      name="{{ search_form.q.name }}"
+      value="{{ search_form.q.value|default_if_none:'' }}"
+      class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+      placeholder="جستجو بر اساس نام محصول..."
+    >
+  </div>
+
+  <div class="w-40">
+    <label class="block text-sm mb-1">{{ search_form.file_type.label }}</label>
+    <select
+      name="{{ search_form.file_type.name }}"
+      class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+    >
+      {% for value, label in search_form.file_type.field.choices %}
+        <option value="{{ value }}" {% if search_form.file_type.value == value %}selected{% endif %}>
+          {{ label }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button
+    type="submit"
+    class="h-10 px-5 rounded-lg bg-amber-500 text-white text-sm font-semibold hover:bg-amber-600 transition"
+  >
+    جستجو
+  </button>
+</form>
+
+{% if products %}
+  <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+    {% for product in products %}
+      <div class="bg-white rounded-xl shadow-sm p-4 flex flex-col justify-between">
+        <div>
+          <h2 class="font-semibold text-lg mb-1">
+            <a href="{% url 'products:product_detail' product.id %}" class="hover:text-amber-600">
+              {{ product.title }}
+            </a>
+          </h2>
+          <p class="text-xs text-slate-500 mb-2">
+            نوع: {{ product.get_file_type_display }}
+          </p>
+          {% if product.description %}
+            <p class="text-sm text-slate-700 line-clamp-3">
+              {{ product.description|truncatechars:120 }}
+            </p>
+          {% endif %}
+        </div>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="font-bold text-amber-600 text-sm">
+            {{ product.price }} تومان
+          </span>
+          <a
+            href="{% url 'products:product_detail' product.id %}"
+            class="text-xs px-3 py-1 rounded-lg bg-slate-800 text-white hover:bg-slate-900 transition"
+          >
+            مشاهده و خرید
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="bg-white rounded-xl shadow-sm p-6 text-center text-slate-500">
+    هیچ فایلی پیدا نشد.
+  </div>
+{% endif %}
+
+{% endblock %}

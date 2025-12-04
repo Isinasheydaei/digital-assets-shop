@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}فروشگاه فایل{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+<nav class="bg-slate-800 text-white">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="{% url 'products:product_list' %}" class="font-bold text-lg">
+      فروشگاه فایل های دیجتال شما :)
+    </a>
+
+    <div class="flex items-center gap-4 text-sm">
+      <a href="{% url 'products:product_list' %}" class="hover:text-amber-300">
+        محصولات
+      </a>
+
+      {% if user.is_authenticated %}
+        <span class="text-slate-200">
+          سلام، {{ user.username }}
+        </span>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="hover:text-amber-300">
+          ورود
+        </a>
+        <a href="{% url 'accounts:register' %}" class="hover:text-amber-300">
+          ثبت‌نام
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-6">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="mb-4 rounded-lg px-4 py-3 text-sm
+                  {% if message.tags == 'success' %}bg-emerald-100 text-emerald-800
+                  {% elif message.tags == 'error' %}bg-red-100 text-red-800
+                  {% else %}bg-slate-100 text-slate-800{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

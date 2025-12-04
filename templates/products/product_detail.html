@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 md:grid-cols-3">
+  <div class="md:col-span-2 bg-white rounded-xl shadow-sm p-6">
+    <h1 class="text-2xl font-bold mb-2">{{ product.title }}</h1>
+    <p class="text-sm text-slate-500 mb-4">
+      نوع فایل: {{ product.get_file_type_display }}
+    </p>
+
+    <p class="mb-4 text-sm text-slate-700 whitespace-pre-line">
+      {{ product.description|default:"بدون توضیحات" }}
+    </p>
+
+    <div class="text-sm text-slate-600 space-y-1">
+      {% if product.pages_count %}
+        <p>تعداد صفحات: {{ product.pages_count }}</p>
+      {% endif %}
+      {% if product.music_length %}
+        <p>مدت زمان: {{ product.music_length }}</p>
+      {% endif %}
+      {% if product.image_resolution %}
+        <p>رزولوشن تصویر: {{ product.image_resolution }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm p-6">
+    <p class="text-sm text-slate-600 mb-2">قیمت</p>
+    <p class="text-2xl font-bold text-amber-600 mb-4">
+      {{ product.price }} <span class="text-base">تومان</span>
+    </p>
+
+    <form method="post" action="{% url 'orders:order_create' product.id %}" class="space-y-3">
+      {% csrf_token %}
+      <div>
+        <label class="block text-sm mb-1">{{ coupon_form.code.label }}</label>
+        <input
+          type="text"
+          name="{{ coupon_form.code.name }}"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          placeholder="اگر کد تخفیف دارید وارد کنید"
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold py-2.5 rounded-lg transition"
+      >
+        خرید و دریافت فایل
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

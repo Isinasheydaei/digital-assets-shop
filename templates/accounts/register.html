@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}ثبت‌نام{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-xl shadow-sm p-6">
+  <h1 class="text-xl font-bold mb-4 text-center">ایجاد حساب کاربری</h1>
+
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="text-sm text-red-600 mb-2">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    {% for field in form %}
+      <div>
+        <label class="block text-sm mb-1">{{ field.label }}</label>
+        <input
+          type="{{ field.field.widget.input_type|default:'text' }}"
+          name="{{ field.html_name }}"
+          value="{{ field.value|default_if_none:'' }}"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+        {% if field.help_text %}
+          <p class="text-xs text-slate-500 mt-1">{{ field.help_text|safe }}</p>
+        {% endif %}
+        {% if field.errors %}
+          <p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button
+      type="submit"
+      class="w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold py-2.5 rounded-lg transition"
+    >
+      ثبت‌نام
+    </button>
+  </form>
+</div>
+{% endblock %}
