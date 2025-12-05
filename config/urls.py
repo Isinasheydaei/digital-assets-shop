@@ -7,14 +7,15 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-
-    # روت سایت → لیست محصولات
     path('', RedirectView.as_view(pattern_name='products:product_list', permanent=False)),
-
     path('accounts/', include(('accounts.urls', 'accounts'), namespace='accounts')),
     path('products/', include(('products.urls', 'products'), namespace='products')),
     path('orders/', include(('orders.urls', 'orders'), namespace='orders')),
+    path('ping-log/', __import__('config.views').views.ping_log),
 ]
+
+handler403 = "config.views.handler403"
+handler404 = "config.views.handler404"
 
 # سرو کردن فایل‌های مدیا در توسعه
 if settings.DEBUG:

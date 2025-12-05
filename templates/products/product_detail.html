@@ -33,25 +33,42 @@
       {{ product.price }} <span class="text-base">تومان</span>
     </p>
 
-    <form method="post" action="{% url 'orders:order_create' product.id %}" class="space-y-3">
-      {% csrf_token %}
-      <div>
-        <label class="block text-sm mb-1">{{ coupon_form.code.label }}</label>
-        <input
-          type="text"
-          name="{{ coupon_form.code.name }}"
-          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
-          placeholder="اگر کد تخفیف دارید وارد کنید"
-        >
-      </div>
+    {% if user.is_authenticated %}
+      <!-- کاربر وارد شده: فرم خرید -->
+      <form method="post" action="{% url 'orders:order_create' product.id %}" class="space-y-3">
+        {% csrf_token %}
+        <div>
+          <label class="block text-sm mb-1">{{ coupon_form.code.label }}</label>
+          <input
+            type="text"
+            name="{{ coupon_form.code.name }}"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            placeholder="اگر کد تخفیف دارید وارد کنید"
+          >
+        </div>
 
-      <button
-        type="submit"
-        class="w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold py-2.5 rounded-lg transition"
+        <button
+          type="submit"
+          class="w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold py-2.5 rounded-lg transition"
+        >
+          خرید و دریافت فایل
+        </button>
+      </form>
+    {% else %}
+      <!-- کاربر وارد نشده: دعوت به ورود/ثبت‌نام -->
+      <a
+        href="{% url 'accounts:login' %}?next={{ request.path }}"
+        class="w-full inline-block text-center bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold py-2.5 rounded-lg transition"
       >
-        خرید و دریافت فایل
-      </button>
-    </form>
+        برای خرید وارد شوید
+      </a>
+      <a
+        href="{% url 'accounts:register' %}"
+        class="w-full inline-block text-center mt-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold py-2.5 rounded-lg transition"
+      >
+        ثبت‌نام
+      </a>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

@@ -15,13 +15,11 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+from django.contrib.auth.decorators import login_required
+
+@login_required
 @require_POST
 def order_create(request, product_id):
-    """
-    ثبت سفارش برای یک محصول (فعلاً پرداخت را موفق فرض می‌کنیم)
-    - اگر کاربر لاگین باشد، سفارش به اسم او ثبت می‌شود.
-    - اگر کد تخفیف معتبر وارد شود، اعمال می‌شود.
-    """
     product = get_object_or_404(Product, pk=product_id, is_active=True)
 
     form = CouponApplyForm(request.POST)
@@ -43,25 +41,25 @@ def order_create(request, product_id):
 
     with transaction.atomic():
         order = Order.objects.create(
-            buyer=request.user if request.user.is_authenticated else None,
+            buyer=request.user,              # ✅ حتماً مالک همان کاربر لاگین‌شده
             coupon=coupon,
-            status=OrderStatus.PAID,  # فعلاً پرداخت را موفق فرض می‌کنیم
+            status=OrderStatus.PAID,
         )
         OrderItem.objects.create(
             order=order,
             product=product,
             quantity=1,
-            price=product.price,  # قفل‌کردن قیمت لحظه خرید
+            price=product.price,
         )
         order.recalculate_totals()
 
     logger.info(
         "Order created | id=%s buyer=%s product=%s coupon=%s total=%s",
-        order.id, getattr(order.buyer, "id", None), product.id,
+        order.id, request.user.id, product.id,
         coupon.code if coupon else "-", order.total
     )
-
     return redirect('orders:order_success', order_id=order.id)
+
 
 
 def order_success(request, order_id):

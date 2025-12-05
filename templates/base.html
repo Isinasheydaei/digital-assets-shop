@@ -38,17 +38,19 @@
 </nav>
 
 <main class="max-w-6xl mx-auto px-4 py-6">
-  {% if messages %}
-    {% for message in messages %}
-      <div class="mb-4 rounded-lg px-4 py-3 text-sm
-                  {% if message.tags == 'success' %}bg-emerald-100 text-emerald-800
-                  {% elif message.tags == 'error' %}bg-red-100 text-red-800
-                  {% else %}bg-slate-100 text-slate-800{% endif %}">
-        {{ message }}
+{% if messages %}
+  <div class="max-w-3xl mx-auto my-3 space-y-2">
+    {% for m in messages %}
+      <div class="text-sm rounded-xl px-3 py-2
+                  {% if m.tags == 'success' %}bg-emerald-50 text-emerald-700 border border-emerald-200
+                  {% elif m.tags == 'error' %}bg-red-50 text-red-700 border border-red-200
+                  {% elif m.tags == 'warning' %}bg-amber-50 text-amber-700 border border-amber-200
+                  {% else %}bg-slate-50 text-slate-700 border border-slate-200{% endif %}">
+        {{ m }}
       </div>
     {% endfor %}
-  {% endif %}
-
+  </div>
+{% endif %}
   {% block content %}{% endblock %}
 </main>
 
