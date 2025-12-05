@@ -54,6 +54,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
@@ -164,4 +165,40 @@ JAZZMIN_SETTINGS = {
     },
 }
 
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'products:product_list'
+LOGOUT_REDIRECT_URL = 'products:product_list'
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+import os
+LOG_LEVEL = "INFO"
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {"format": "[{levelname}] {name}: {message}", "style": "{"},
+        "verbose": {"format": "{asctime} [{levelname}] {name}: {message}", "style": "{"},
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "simple"},
+        "file": {
+            "class": "logging.FileHandler",
+            "filename": os.path.join(BASE_DIR, "app.log"),
+            "formatter": "verbose",
+            "encoding": "utf-8",
+        },
+    },
+    "loggers": {
+        "django": {"handlers": ["console"], "level": LOG_LEVEL, "propagate": True},
+        "orders": {"handlers": ["console", "file"], "level": LOG_LEVEL, "propagate": False},
+        "products": {"handlers": ["console", "file"], "level": LOG_LEVEL, "propagate": False},
+        "coupons": {"handlers": ["console", "file"], "level": LOG_LEVEL, "propagate": False},
+        "accounts": {"handlers": ["console", "file"], "level": LOG_LEVEL, "propagate": False},
+    },
+}
 
